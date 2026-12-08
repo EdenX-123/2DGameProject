@@ -26,6 +26,10 @@ public class Checkpoint : MonoBehaviour
         // anim?.SetTrigger("activate");
         Vector3 respawnPos = transform.position + new Vector3(0f, 0f, 0f);
         GameManager.instance.SetCheckpoint(respawnPos);
+        PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
+        if (playerHealth != null)
+            playerHealth.Heal(playerHealth.maxHealth);
+
         Debug.Log("Checkpoint " + checkpointIndex + " activated!");
     }
 

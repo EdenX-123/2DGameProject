@@ -48,6 +48,12 @@ public class PlayerCtrl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (PauseManager.IsGameplayInputBlocked)
+        {
+            ClearGameplayInput();
+            return;
+        }
+
         if (!isDroppingDead && !isKnockedBack)
         {
             HandleMovement();
@@ -95,6 +101,9 @@ public class PlayerCtrl : MonoBehaviour
         transform.position = GameManager.instance.GetCheckpointPos();
         PlayerHealth.isInvincible = true; // 复活后短暂无敌
         PlayerHealth.TakeDamage(1, ignoreInvincible: true);
+        if (PlayerHealth.IsDead)
+            yield break;
+
         yield return null;
 
         anim.SetBool("isJumping", false);
@@ -157,9 +166,21 @@ public class PlayerCtrl : MonoBehaviour
     void FixedUpdate()
     {
         // 掉坑或击退中不覆盖速度
+        if (PauseManager.IsGameplayInputBlocked) return;
         if (isDroppingDead || isKnockedBack) return;
 
         rb.linearVelocity = new Vector2(moveX * moveSpeed, rb.linearVelocity.y);
+    }
+
+    private void ClearGameplayInput()
+    {
+        moveX = 0f;
+
+        if (anim != null)
+        {
+            anim.SetBool("isRunning", false);
+            anim.SetBool("isJumping", false);
+        }
     }
 
     private void OnDrawGizmos()

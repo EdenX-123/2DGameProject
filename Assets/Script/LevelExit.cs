@@ -13,11 +13,17 @@ public class LevelExit : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameTimer.instance.StopTimer();
+            if (GameTimer.instance != null)
+                GameTimer.instance.StopTimer();
 
             // 显示完成画面
-            completePanel.SetActive(true);
-            finalTimeText.text = "Final Time: " + GameTimer.instance.GetFormattedTime();
+            if (completePanel != null)
+                completePanel.SetActive(true);
+            if (finalTimeText != null)
+            {
+                string finalTime = GameTimer.instance != null ? GameTimer.instance.GetFormattedTime() : "--:--:--";
+                finalTimeText.text = "Final Time: " + finalTime;
+            }
 
             // 暂停游戏
             Time.timeScale = 0f;

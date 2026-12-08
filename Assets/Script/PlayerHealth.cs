@@ -15,12 +15,26 @@ public class PlayerHealth : MonoBehaviour
     private bool isDead = false;
     private Rigidbody2D rb;
     private Coroutine invincibleCoroutine;
+    private HitFlash hitFlash;
+    private CameraFollow cameraFollow;
+    private Player_Combat playerCombat;
+    [Header("Damage Feedback")]
+    [SerializeField] private float cameraShakeDuration = 0.12f;
+    [SerializeField] private float cameraShakeStrength = 0.12f;
+
+    public bool IsDead => isDead;
 
     void Start()
     {
         currentHealth = maxHealth;
         anim = GetComponentInChildren<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        hitFlash = GetComponent<HitFlash>();
+        if (hitFlash == null)
+            hitFlash = gameObject.AddComponent<HitFlash>();
+
+        cameraFollow = FindAnyObjectByType<CameraFollow>();
+        playerCombat = GetComponentInChildren<Player_Combat>();
     }
 
     // Update is called once per frame
@@ -44,7 +58,13 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log("Player HP: " + currentHealth);
 
         //trigger hurt animation and play sound
-        anim.SetTrigger("isHurt");
+        if (playerCombat == null || !playerCombat.IsParryable)
+            anim.SetTrigger("isHurt");
+
+        hitFlash.Flash();
+        if (cameraFollow != null)
+            cameraFollow.Shake(cameraShakeDuration, cameraShakeStrength);
+
         AudioManager.instance.PlayTakeDamage();
         StartInvincible(invincibleTime);
 
@@ -153,7 +173,7 @@ public class PlayerHealth : MonoBehaviour
         yield return new WaitForSeconds(3f); // 等死亡动画
 
         GameManager.instance.PlayerDied();
-        transform.position = GameManager.instance.GetDefaultRespawnPos();
+        transform.position = GameManager.instance.GetCheckpointPos();
 
         // 重置状态
         isDead = false;

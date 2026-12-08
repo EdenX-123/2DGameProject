@@ -18,6 +18,8 @@ public class Player_Combat : MonoBehaviour
     public float cooldown = 0.5f;
     private float timer;
     bool isAttacking = false;
+    private bool isParryable = false;
+    private Coroutine parryableCoroutine;
     private HashSet<Collider2D> hitEnemies = new HashSet<Collider2D>();
     private Rigidbody2D rb;
     private PlayerCtrl playerCtrl;
@@ -34,6 +36,7 @@ public class Player_Combat : MonoBehaviour
     [SerializeField] private float recoilDuration = 0.12f;
 
     public bool IsAttackActive => isAttacking;
+    public bool IsParryable => isParryable;
 
 
     private void Start()
@@ -66,6 +69,7 @@ public class Player_Combat : MonoBehaviour
         {
             //attack animation will call StartAttack and EndAttack events to set isAttacking flag
             anim.SetTrigger("Attack");
+            StartParryableWindow(cooldown);
             timer = cooldown;
             AudioManager.instance.PlayAttack();
         }
@@ -101,6 +105,7 @@ public class Player_Combat : MonoBehaviour
     public void EndAttack()
     {
         isAttacking = false;
+        EndParryableWindow();
     }
 
     public void ApplyCombatRecoil(Vector2 sourcePosition, float force, float duration)
@@ -154,7 +159,7 @@ public class Player_Combat : MonoBehaviour
             if (health == null) continue;
 
             SlimeCtrl slime = enemy.GetComponentInParent<SlimeCtrl>();
-            if (slime != null && slime.IsAttackActive)
+            if (slime != null && slime.IsParryable)
             {
                 TriggerParry(slime);
                 continue;
@@ -182,6 +187,34 @@ public class Player_Combat : MonoBehaviour
         slime.ResetAttackState();
         CombatFeedback.HitStop(this, parryHitStop);
         Debug.Log("Parry!");
+    }
+
+    private void StartParryableWindow(float duration)
+    {
+        isParryable = true;
+
+        if (parryableCoroutine != null)
+            StopCoroutine(parryableCoroutine);
+
+        parryableCoroutine = StartCoroutine(ParryableFallbackCoroutine(duration));
+    }
+
+    private void EndParryableWindow()
+    {
+        isParryable = false;
+
+        if (parryableCoroutine != null)
+        {
+            StopCoroutine(parryableCoroutine);
+            parryableCoroutine = null;
+        }
+    }
+
+    private IEnumerator ParryableFallbackCoroutine(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        isParryable = false;
+        parryableCoroutine = null;
     }
 
     private PlayerEnergy GetPlayerEnergy()

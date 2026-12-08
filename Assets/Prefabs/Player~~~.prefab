@@ -173,7 +173,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
+  m_WarningMessage:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -188,7 +188,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1783c5c3b75d5bc43a1959da26bd1f17, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Player_Combat
   anim: {fileID: 1138971868938675823}
   spriteRenderer: {fileID: 0}
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0aa28b6bac009c7468d110f307488ff4, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: '::'
 --- !u!1 &9175414860779200523
 GameObject:
@@ -227,6 +227,8 @@ GameObject:
   - component: {fileID: 697226183507933478}
   - component: {fileID: 7718792313255196292}
   - component: {fileID: 7460130254019243887}
+  - component: {fileID: 920000000000000001}
+  - component: {fileID: 940000000000000001}
   m_Layer: 7
   m_Name: Player~~~
   m_TagString: Player
@@ -326,7 +328,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93d1ec401dfb4f84a86e8d61b11faf6b, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: '::'
   player_combat: {fileID: 4763059493383902498}
   PlayerHealth: {fileID: 7460130254019243887}
@@ -355,7 +357,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5998c9571ddaf3c4b8406a93ddaab130, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::HealthDisplay
   health: 0
   maxHealth: 0
@@ -378,7 +380,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 87dad28a897fcc14e878a7de80cc37a7, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 5
   currentHealth: 0
@@ -387,3 +389,32 @@ MonoBehaviour:
   knockbackForce: 5
   knockbackDuration: 0.2
   anim: {fileID: 1138971868938675823}
+--- !u!114 &920000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9175414860779200523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2b4b84081d146a6a7e42d7ce4749d7a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  spriteRenderers: []
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.08
+--- !u!114 &940000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9175414860779200523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c48ce87fa274b98a0e7d26912e2b5f4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEnergy
+  maxEnergy: 5
+  currentEnergy: 0

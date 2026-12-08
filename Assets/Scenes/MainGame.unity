@@ -14852,6 +14852,67 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefab: {fileID: 8754771718904129938, guid: e650f98f78291ad429211b7812a22624, type: 3}
+--- !u!1001 &1492563362
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.46
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630124303130487187, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453319630770886809, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754771718904129938, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
+      propertyPath: m_Name
+      value: Slime Attack Dummy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9a9f5e6ce8d944ab91b50497debd88d6, type: 3}
 --- !u!1 &1500019665
 GameObject:
   m_ObjectHideFlags: 0
@@ -20521,6 +20582,30 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 910000000000000001, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 910000000000000001, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 910000000000000001, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 910000000000000001, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -652
+      objectReference: {fileID: 0}
+    - target: {fileID: 910000000000000001, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 458
+      objectReference: {fileID: 0}
+    - target: {fileID: 910000000000000001, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1838541548842902029, guid: 2f0e750225f0cb84c95650c51022e3e8, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 200
@@ -20769,6 +20854,7 @@ SceneRoots:
   - {fileID: 194738193}
   - {fileID: 140785520}
   - {fileID: 5180796717742515073}
+  - {fileID: 1492563362}
   - {fileID: 561956653}
   - {fileID: 947676013}
   - {fileID: 608834120}

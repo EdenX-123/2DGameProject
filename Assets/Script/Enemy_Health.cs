@@ -9,25 +9,34 @@ public class Enemy_Health : MonoBehaviour
     public int currentHealth;
     public int maxHealth;
     bool isDead = false;
+    private HitFlash hitFlash;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         anim = GetComponent<Animator>();
         currentHealth = maxHealth;
+        hitFlash = GetComponent<HitFlash>();
+        if (hitFlash == null)
+            hitFlash = gameObject.AddComponent<HitFlash>();
     }
 
     public void ChangeHealth(int amount, Vector2 attackerPosition = default, PlayerEnergy attackerEnergy = null)
     {
         if (isDead) return;
 
-        anim.SetTrigger("isDamaged");
-
         SlimeCtrl slime = GetComponent<SlimeCtrl>();
-        if (slime != null)
-            slime.ResetAttackState();
+        bool isTakingDamage = amount < 0;
+        bool shouldPlayDamageAnim = slime == null || !slime.IsParryable;
+
+        if (isTakingDamage && hitFlash != null)
+            hitFlash.Flash();
+
+        if (isTakingDamage && shouldPlayDamageAnim)
+            anim.SetTrigger("isDamaged");
 
         // 击退：短促后跳，用协程快速衰减
-        StartCoroutine(Knockback(attackerPosition));
+        if (isTakingDamage)
+            StartCoroutine(Knockback(attackerPosition));
 
         currentHealth += amount;
 
@@ -38,6 +47,9 @@ public class Enemy_Health : MonoBehaviour
             Debug.Log("Enemy died");
             if (attackerEnergy != null)
                 attackerEnergy.AddEnergy(1);
+
+            if (slime != null)
+                slime.ResetAttackState();
 
             Die();
         }

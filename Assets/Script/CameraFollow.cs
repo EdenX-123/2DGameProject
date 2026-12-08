@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
@@ -23,6 +24,8 @@ public class CameraFollow : MonoBehaviour
     private Vector3 velocity = Vector3.zero;
     private float lockedY;
     private float currentTargetY;
+    private Vector3 shakeOffset;
+    private Coroutine shakeCoroutine;
 
     void Start()
     {
@@ -84,7 +87,32 @@ public class CameraFollow : MonoBehaviour
         float clampedX = Mathf.Clamp(currentTargetX, minX, maxX);
         float clampedY = Mathf.Clamp(currentTargetY, minY, maxY);
 
-        transform.position = new Vector3(clampedX, clampedY, transform.position.z);
+        transform.position = new Vector3(clampedX, clampedY, transform.position.z) + shakeOffset;
+    }
+
+    public void Shake(float duration, float strength)
+    {
+        if (duration <= 0f || strength <= 0f) return;
+
+        if (shakeCoroutine != null)
+            StopCoroutine(shakeCoroutine);
+
+        shakeCoroutine = StartCoroutine(ShakeCoroutine(duration, strength));
+    }
+
+    private IEnumerator ShakeCoroutine(float duration, float strength)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            shakeOffset = Random.insideUnitCircle * strength;
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        shakeOffset = Vector3.zero;
+        shakeCoroutine = null;
     }
 
     private void OnDrawGizmos()

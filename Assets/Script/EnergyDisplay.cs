@@ -22,6 +22,9 @@ public class EnergyDisplay : MonoBehaviour
 
     void Update()
     {
+        if (playerEnergy == null)
+            playerEnergy = FindAnyObjectByType<PlayerEnergy>();
+
         if (playerEnergy == null || energyImages == null) return;
 
         for (int i = 0; i < energyImages.Length; i++)

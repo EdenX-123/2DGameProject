@@ -59,8 +59,7 @@ public class GameManager : MonoBehaviour
         return defaultRespawnPoint.position;
     }
 
-    // when player dies, call this to reset game state 
-    // (respawn monsters, reset checkpoints, etc.)
+    // when player dies, call this to reset local challenge state.
     public void PlayerDied()
     {
         // respawn all monsters
@@ -68,16 +67,6 @@ public class GameManager : MonoBehaviour
         {
             spawner.RespawnEnemy();
         }
-            //reset all checkpoints
-        foreach (Checkpoint cp in allCheckpoints)
-            cp.ResetCheckpoint();
-
-        // reset respawn point to default
-        currentCheckpointPos = defaultRespawnPoint.position;
-
-        // reset checkpoint manager index for player respawn logic
-        if (CheckpointManager.instance != null)
-            CheckpointManager.instance.currentIndex = -1;
     }
     
 }

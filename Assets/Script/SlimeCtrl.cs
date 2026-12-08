@@ -36,9 +36,11 @@ public class SlimeCtrl : MonoBehaviour
     [Header("attack settings")]
     public int attackDamage = 1;
     public int touchDamage = 1; // 接触伤害
-    public float attackCooldown = 2f;      // 攻击后摇/冷却时间
+    public float attackCooldown = 0.5f;      // 攻击后摇/冷却时间
     private float attackTimer = 0f;
     private bool isAttacking = false;
+    private bool isParryable = false;
+    private Coroutine parryableCoroutine;
     private bool canAttack = true;
 
     [Header("attack hitbox settings")]
@@ -59,8 +61,10 @@ public class SlimeCtrl : MonoBehaviour
     [SerializeField] private float parryPlayerRecoil = 5f;
     [SerializeField] private float parryEnemyRecoil = 3f;
     [SerializeField] private float recoilDuration = 0.12f;
+    [SerializeField] private float parryCommitDuration = 0.6f;
 
     public bool IsAttackActive => isAttacking;
+    public bool IsParryable => isParryable;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -252,7 +256,7 @@ public class SlimeCtrl : MonoBehaviour
     {
         if (attackPoint == null) return;
 
-        Collider2D hit = Physics2D.OverlapBox(attackPoint.position,attackSize,0f,playerLayer);
+        Collider2D hit = Physics2D.OverlapBox(GetAttackHitboxPosition(),attackSize,0f,playerLayer);
 
         if (hit != null)
         {
@@ -261,9 +265,18 @@ public class SlimeCtrl : MonoBehaviour
     }
     void TriggerAttack()
     {
+        if (!canAttack) return;
+
         canAttack = false;
         rb.linearVelocity = Vector2.zero; // 攻击时停下
+        StartParryableWindow(parryCommitDuration);
         anim.SetTrigger("isAttack"); // 播放攻击动画
+    }
+
+    public void ForceAttack()
+    {
+        if (attackTimer > 0f || isAttacking || !canAttack) return;
+        TriggerAttack();
     }
 
     // ========== Animation Event ==========
@@ -279,6 +292,7 @@ public class SlimeCtrl : MonoBehaviour
     public void EndAttack()
     {
         isAttacking = false;
+        EndParryableWindow();
         hitTargets.Clear();
         attackTimer = attackCooldown; // 开始后摇冷却
         canAttack = true;
@@ -289,7 +303,7 @@ public class SlimeCtrl : MonoBehaviour
     {
         if (attackPoint == null) return;
 
-        Collider2D hit = Physics2D.OverlapBox(attackPoint.position,attackSize,0f,playerLayer);
+        Collider2D hit = Physics2D.OverlapBox(GetAttackHitboxPosition(),attackSize,0f,playerLayer);
 
         if (hit != null && !hitTargets.Contains(hit))
         {
@@ -298,7 +312,7 @@ public class SlimeCtrl : MonoBehaviour
             if (player != null)
             {
                 Player_Combat playerCombat = player.GetComponentInChildren<Player_Combat>();
-                if (playerCombat != null && playerCombat.IsAttackActive)
+                if (playerCombat != null && playerCombat.IsParryable)
                 {
                     TriggerParry(player, playerCombat);
                     return;
@@ -315,8 +329,37 @@ public class SlimeCtrl : MonoBehaviour
     public void ResetAttackState()
     {
         isAttacking = false;
+        EndParryableWindow();
         canAttack = true;
         attackTimer = 0.3f;
+    }
+
+    private void StartParryableWindow(float duration)
+    {
+        isParryable = true;
+
+        if (parryableCoroutine != null)
+            StopCoroutine(parryableCoroutine);
+
+        parryableCoroutine = StartCoroutine(ParryableFallbackCoroutine(duration));
+    }
+
+    private void EndParryableWindow()
+    {
+        isParryable = false;
+
+        if (parryableCoroutine != null)
+        {
+            StopCoroutine(parryableCoroutine);
+            parryableCoroutine = null;
+        }
+    }
+
+    private IEnumerator ParryableFallbackCoroutine(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        isParryable = false;
+        parryableCoroutine = null;
     }
 
     public void ApplyCombatRecoil(Vector2 sourcePosition, float force, float duration)
@@ -361,6 +404,18 @@ public class SlimeCtrl : MonoBehaviour
         Debug.Log("Parry!");
     }
 
+    private Vector2 GetAttackHitboxPosition()
+    {
+        Vector3 localOffset = attackPoint.localPosition;
+        localOffset.x = Mathf.Abs(localOffset.x) * GetFacingDirection();
+        return transform.TransformPoint(localOffset);
+    }
+
+    private float GetFacingDirection()
+    {
+        return movingRight ? 1f : -1f;
+    }
+
     private void OnDrawGizmos()
     {
         if (!showHitbox) return;
@@ -370,7 +425,7 @@ public class SlimeCtrl : MonoBehaviour
         if (attackPoint != null)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawWireCube(attackPoint.position, attackSize);
+            Gizmos.DrawWireCube(GetAttackHitboxPosition(), attackSize);
         }
 
         if (hitbox != null)

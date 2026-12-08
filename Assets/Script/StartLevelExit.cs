@@ -7,9 +7,18 @@ public class StartLevelExit : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
-        {   
-            
-            SceneTransition.instance.LoadScene(MainGame);
+        {
+            if (GameTimer.instance != null)
+                GameTimer.instance.StartTimer();
+
+            if (SceneTransition.instance != null)
+            {
+                SceneTransition.instance.LoadScene(MainGame);
+            }
+            else
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene(MainGame);
+            }
         }
     }
 }

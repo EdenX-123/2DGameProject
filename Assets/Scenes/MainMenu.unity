@@ -652,7 +652,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 203}
+  m_AnchoredPosition: {x: 0, y: 100}
   m_SizeDelta: {x: 343.0345, y: 64.1384}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &448340620
@@ -2009,7 +2009,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -332}
+  m_AnchoredPosition: {x: 0, y: -180}
   m_SizeDelta: {x: 616.5063, y: 375.4988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1264414515
@@ -2699,6 +2699,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83c70dcafb318a04ba72ed4e93f83a4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  menuButtons: []
+  mainMenuPanel: {fileID: 0}
+  optionsMenuPanel: {fileID: 0}
+  normalTextColor: {r: 1, g: 1, b: 1, a: 1}
+  selectedTextColor: {r: 0.5, g: 0.9, b: 1, a: 1}
+  selectedScale: 1.12
 --- !u!1 &1768492068
 GameObject:
   m_ObjectHideFlags: 0
@@ -2967,7 +2973,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1958288210
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3358,7 +3364,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -187.75}
+  m_AnchoredPosition: {x: 0, y: -180}
   m_SizeDelta: {x: 616.5063, y: 375.4988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2043276416
@@ -3395,7 +3401,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 101}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 614.0079, y: 208.186}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2043276418
